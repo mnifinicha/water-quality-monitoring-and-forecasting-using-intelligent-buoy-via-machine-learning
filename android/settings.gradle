@@ -1,0 +1,37 @@
+pluginManagement {
+    def flutterSdkPath = {
+        def properties = new Properties()
+        file("local.properties").withInputStream { properties.load(it) }
+        def flutterSdkPath = properties.getProperty("flutter.sdk")
+        assert flutterSdkPath != null, "flutter.sdk not set in local.properties"
+        return flutterSdkPath
+    }()
+
+    // ← อันนี้จำเป็นสำหรับ Flutter
+    includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    // ของ Flutter
+    id "dev.flutter.flutter-plugin-loader" version "1.0.0"
+
+    // 👇 ตรงนี้คือจุดที่ Flutter เช็กเวอร์ชัน
+    // id "com.android.application" version "8.1.1" apply false
+    // id "com.android.library" version "8.1.1" apply false
+    id "com.android.application" version "8.3.0" apply false
+    id "com.android.library" version "8.3.0" apply false
+
+    // Firebase
+    id "com.google.gms.google-services" version "4.3.15" apply false
+
+    // Kotlin (ของคุณเดิมใช้ 1.8.22 ก็ให้ใช้เหมือนเดิม)
+    id "org.jetbrains.kotlin.android" version "1.8.22" apply false
+}
+
+include ":app"

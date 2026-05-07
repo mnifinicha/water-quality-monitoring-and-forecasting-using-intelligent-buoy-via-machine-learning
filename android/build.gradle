@@ -1,0 +1,29 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // 👇 ต้องเป็น 8.1.1 ห้าม 8.1.0
+        classpath "com.android.tools.build:gradle:8.1.1"
+
+        // ของ Firebase ที่คุณมีอยู่แล้ว
+        classpath "com.google.gms:google-services:4.3.15"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// ด้านล่างนี้ของ Flutter เดิม
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
